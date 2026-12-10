@@ -1,0 +1,32 @@
+table salesReasonBridge
+	lineageTag: 6c5d374b-4a60-463a-b2a2-45bf30810703
+
+	column OrderLineKey
+		dataType: string
+		lineageTag: 9ad93623-4591-4169-8c43-70dfc2910614
+		summarizeBy: none
+		sourceColumn: OrderLineKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesReasonKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 66bc6fa6-0884-4013-8bd9-2b57b72a81c7
+		summarizeBy: none
+		sourceColumn: SalesReasonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition salesReasonBridge = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    rpt_SalesReasonBridge = AdventureWorksDW2022{[Schema="rpt",Item="SalesReasonBridge"]}[Data]
+				in
+				    rpt_SalesReasonBridge
+
+	annotation PBI_ResultType = Table
+

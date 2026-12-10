@@ -1,0 +1,71 @@
+table inventory
+	lineageTag: 2c35c98e-5836-4015-bf6d-b15d7dfaef65
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 51ac5d87-4d39-43cf-b041-94dd253ac7df
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 89dbebde-19d5-4ebd-bc7b-04bbd1511c5c
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: b26454cf-f916-40b1-9497-96dfe01a3fe5
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column UnitsIn
+		dataType: int64
+		formatString: 0
+		lineageTag: 551eabaf-51c6-414d-8393-a06c8e56de63
+		summarizeBy: sum
+		sourceColumn: UnitsIn
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsOut
+		dataType: int64
+		formatString: 0
+		lineageTag: a0e6098d-5ea0-4e12-9111-2494ff6de7b6
+		summarizeBy: sum
+		sourceColumn: UnitsOut
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e28af36-c7ff-4c02-a6e6-00183e4f27b1
+		summarizeBy: sum
+		sourceColumn: UnitsBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inventory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    rpt_Inventory = AdventureWorksDW2022{[Schema="rpt",Item="Inventory"]}[Data]
+				in
+				    rpt_Inventory
+
+	annotation PBI_ResultType = Table
+

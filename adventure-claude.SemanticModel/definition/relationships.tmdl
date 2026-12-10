@@ -1,0 +1,109 @@
+relationship AutoDetected_fb18dabc-2552-4cad-9107-4cac606f61f1
+	fromColumn: internetsales.CustomerKey
+	toColumn: customer.CustomerKey
+
+relationship AutoDetected_17383f9d-7917-40b4-b85c-f3407f4624fe
+	fromColumn: internetsales.ProductKey
+	toColumn: product.ProductKey
+
+relationship AutoDetected_8e44df38-9a65-4a3d-be9e-aec3490f4a4b
+	fromColumn: internetsales.SalesTerritoryKey
+	toColumn: territory.SalesTerritoryKey
+
+relationship 85c21132-d62a-43a2-bc27-19ed6e9db4a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactFinance.Date
+	toColumn: LocalDateTable_82cf982a-f049-4536-8712-ee069941c9bc.Date
+
+relationship 2a45df85-92e5-4485-9bde-e0a8f1f719f1
+	fromColumn: FactFinance.AccountKey
+	toColumn: DimAccount.AccountKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship fe4c89fa-364a-486a-818b-e56413f1988f
+	fromColumn: FactFinance.DepartmentGroupKey
+	toColumn: DimDepartmentGroup.DepartmentGroupKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 70ac87f3-6cef-4a69-85af-aa2b4bb00c73
+	fromColumn: FactFinance.OrganizationKey
+	toColumn: DimOrganization.OrganizationKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 62de4922-ef02-09fe-022c-98eb29b2bd6b
+	fromColumn: internetsales.OrderDateKey
+	toColumn: date.DateKey
+
+relationship 0959259e-f238-6b63-033a-d4de71fc30be
+	isActive: false
+	fromColumn: internetsales.ShipDateKey
+	toColumn: date.DateKey
+
+relationship d5b52a85-dc7e-811e-85d1-5de5b01aec68
+	isActive: false
+	fromColumn: internetsales.DueDateKey
+	toColumn: date.DateKey
+
+relationship bbe08df7-84b0-6c00-8657-f155b35e06b8
+	fromColumn: internetsales.PromotionKey
+	toColumn: promotion.PromotionKey
+
+relationship 11c8a6a5-67d4-bb92-08ff-b9e573235196
+	fromColumn: resellerSales.ResellerKey
+	toColumn: reseller.ResellerKey
+
+relationship 83d7af0b-a167-b6d3-7574-e6058f1d75f6
+	fromColumn: resellerSales.EmployeeKey
+	toColumn: employee.EmployeeKey
+
+relationship 7c6b7346-ce34-375f-7bb2-e9660923618f
+	fromColumn: resellerSales.ProductKey
+	toColumn: product.ProductKey
+
+relationship acc01689-764e-bce7-4398-133d87d11ab5
+	fromColumn: resellerSales.PromotionKey
+	toColumn: promotion.PromotionKey
+
+relationship ca055024-6038-d40f-8114-67f25ec13b12
+	fromColumn: resellerSales.SalesTerritoryKey
+	toColumn: territory.SalesTerritoryKey
+
+relationship d6a08f1b-c269-2b32-a7be-9d402616fb34
+	fromColumn: resellerSales.OrderDateKey
+	toColumn: date.DateKey
+
+relationship 832a56ea-e0b7-ec0b-5d65-e769b68305a2
+	fromColumn: salesQuota.DateKey
+	toColumn: date.DateKey
+
+relationship 1356aa43-6199-0e04-094c-4cda9428199a
+	fromColumn: salesQuota.EmployeeKey
+	toColumn: employee.EmployeeKey
+
+relationship 8521e95f-f1de-908b-3581-ec0387b8da28
+	fromColumn: inventory.DateKey
+	toColumn: date.DateKey
+
+relationship f24cc20b-b6bf-becf-1b8d-d80c7ae80205
+	fromColumn: inventory.ProductKey
+	toColumn: product.ProductKey
+
+relationship 054d0c07-e05f-5bb9-f44e-280ef17b2a39
+	fromColumn: FactFinance.ScenarioKey
+	toColumn: DimScenario.ScenarioKey
+
+relationship d400e38c-0626-c47e-14a4-100e23778e14
+	fromColumn: FactFinance.DateKey
+	toColumn: date.DateKey
+
+relationship fa4894a7-e97f-2724-c1f2-052303332eff
+	fromColumn: salesReasonBridge.OrderLineKey
+	toColumn: internetsales.OrderLineKey
+
+relationship ff70c071-71f9-bdba-b9be-72c9ce593c8d
+	fromColumn: salesReasonBridge.SalesReasonKey
+	toColumn: salesReason.SalesReasonKey
+

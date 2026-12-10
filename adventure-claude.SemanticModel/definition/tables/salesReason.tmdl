@@ -1,0 +1,40 @@
+table salesReason
+	lineageTag: 31f8b21d-1220-41a6-a25b-35f321c771db
+
+	column SalesReasonKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 980107da-e949-4945-ada0-3b45d90699a9
+		summarizeBy: none
+		sourceColumn: SalesReasonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: aeb20c4b-6103-4a73-aafc-67b8189114fb
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReasonType
+		dataType: string
+		lineageTag: 1ab8a511-86f4-4e7b-9a30-3cd9bc1d4337
+		summarizeBy: none
+		sourceColumn: ReasonType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition salesReason = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    rpt_SalesReason = AdventureWorksDW2022{[Schema="rpt",Item="SalesReason"]}[Data]
+				in
+				    rpt_SalesReason
+
+	annotation PBI_ResultType = Table
+

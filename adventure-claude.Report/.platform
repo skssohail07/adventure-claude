@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "adventure-claude"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "03a759e5-b8dd-4705-ae1f-57a1a80da259"
+  }
+}

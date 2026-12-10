@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["customer","date","product","internetsales","territory","employee","inventory","promotion","reseller","resellerSales","salesQuota","salesReason","salesReasonBridge","FactFinance","DimAccount","DimOrganization","DimDepartmentGroup","DimScenario"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table customer
+ref table date
+ref table DateTableTemplate_9b0886f2-9611-4479-bc85-1cd9976d8fd3
+ref table product
+ref table internetsales
+ref table territory
+ref table employee
+ref table inventory
+ref table promotion
+ref table reseller
+ref table resellerSales
+ref table salesQuota
+ref table salesReason
+ref table salesReasonBridge
+ref table FactFinance
+ref table LocalDateTable_82cf982a-f049-4536-8712-ee069941c9bc
+ref table DimAccount
+ref table DimOrganization
+ref table DimDepartmentGroup
+ref table DimScenario
+
+ref cultureInfo en-US
+

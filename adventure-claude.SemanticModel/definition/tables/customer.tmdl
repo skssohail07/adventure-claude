@@ -1,0 +1,84 @@
+table customer
+	lineageTag: b6bd31f0-b2bc-4946-9e9b-a1a8b63d4ee9
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a2ffac39-32dc-4f55-b254-74a1b8c7a647
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: 485c1950-519b-4f31-870f-c184ee65c76a
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: ae646fd6-78fb-472a-9e7e-e26e0426dce9
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearlyIncome
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: b949c5e1-65d1-41ae-9eae-460e42f55bbc
+		summarizeBy: none
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column Education
+		dataType: string
+		lineageTag: feefaae1-a922-43d3-afa3-92dd09d45ea3
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 6d7a58ec-0eaa-42db-b12e-1f31b16f2176
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d20c9156-6f2f-4ace-9060-c44182468da4
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 51ae0210-db45-4904-bbc5-31a6360e7ecd
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    rpt_Customer = Source{[Schema="rpt",Item="Customer"]}[Data]
+				in
+				    rpt_Customer
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,66 @@
+table product
+	lineageTag: f7f381dc-fae9-4adf-9c28-b8f0d27cf733
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c4fa4cf1-51c7-4ba6-a0ae-55f54669169b
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 874e54b1-d4fe-40e0-a59b-f7fba09a908a
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 09dd5787-d5db-430a-8edc-9fd84dd24f46
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 74228b74-462d-4c4b-8406-6cbbc38bffde
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: d9078a77-f6d3-442e-b14c-a9abae23781f
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 32aedef0-917f-4a1c-8021-f9c418945f28
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	partition product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    rpt_Product = Source{[Schema="rpt",Item="Product"]}[Data]
+				in
+				    rpt_Product
+
+	annotation PBI_ResultType = Table
+

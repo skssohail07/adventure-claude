@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "adventure-claude"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6b168845-1c59-4b70-a054-a3d57448a67d"
+  }
+}

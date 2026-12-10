@@ -1,0 +1,84 @@
+table reseller
+	lineageTag: 15ed5c51-f16b-479c-bbb3-b5eaf4ad7758
+
+	column ResellerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 58cdffea-9907-4082-bf6d-e8c50596e447
+		summarizeBy: none
+		sourceColumn: ResellerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reseller
+		dataType: string
+		lineageTag: eb262654-3d23-4da5-b9d2-e248944ad23a
+		summarizeBy: none
+		sourceColumn: Reseller
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessType
+		dataType: string
+		lineageTag: d866477a-7407-4f5e-b819-f7b3ae1f3a0f
+		summarizeBy: none
+		sourceColumn: BusinessType
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberEmployees
+		dataType: int64
+		formatString: 0
+		lineageTag: b6590cd7-a1aa-410c-8187-073ab1ffcb13
+		summarizeBy: none
+		sourceColumn: NumberEmployees
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualSales
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 5ed3a441-2204-46ba-9fbc-9e1059007afc
+		summarizeBy: none
+		sourceColumn: AnnualSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column City
+		dataType: string
+		lineageTag: 25e0c1c6-1914-424a-a81a-ddfb825dcec4
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 326374f4-0815-4ada-8484-0847fa6a63ec
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: d2a4cfb3-c9b3-4d20-a32a-fdfcf2ff0963
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition reseller = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    rpt_Reseller = AdventureWorksDW2022{[Schema="rpt",Item="Reseller"]}[Data]
+				in
+				    rpt_Reseller
+
+	annotation PBI_ResultType = Table
+

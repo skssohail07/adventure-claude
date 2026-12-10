@@ -1,0 +1,58 @@
+table DimOrganization
+	lineageTag: 6049e125-fa9a-4d91-9a91-84e2c70aebae
+
+	column OrganizationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 535d2332-95d0-4f7f-b426-4d36a74674f9
+		summarizeBy: none
+		sourceColumn: OrganizationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentOrganizationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ec980b65-8c9a-4d55-97e4-14b3ec2030f7
+		summarizeBy: none
+		sourceColumn: ParentOrganizationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentageOfOwnership
+		dataType: string
+		lineageTag: 2cd9e8d2-6c47-45e3-becb-ad450c0d0dc4
+		summarizeBy: none
+		sourceColumn: PercentageOfOwnership
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrganizationName
+		dataType: string
+		lineageTag: 65fd3a3b-fbb2-4000-b4b6-fb4e9e40cf85
+		summarizeBy: none
+		sourceColumn: OrganizationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c783981-bc47-4458-bd11-3d02c8b40a12
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOrganization = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    dbo_DimOrganization = AdventureWorksDW2022{[Schema="dbo",Item="DimOrganization"]}[Data]
+				in
+				    dbo_DimOrganization
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+table employee
+	lineageTag: 974ec0de-7b3c-41a8-b014-9df5b64763d5
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 841d2a5d-fead-4766-b5c7-0fb725dd4eb4
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentEmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 48bcb49e-d370-4941-96b2-0d27c48e71ec
+		summarizeBy: count
+		sourceColumn: ParentEmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employee
+		dataType: string
+		lineageTag: 42d99101-85e4-4e1d-9581-abc4550e709d
+		summarizeBy: none
+		sourceColumn: Employee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 026c279e-80bd-4942-bde3-ed2ff572353c
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 48420cee-fb90-4c15-8e8c-2241bb9c065c
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 54e7f600-58c8-4161-92b2-d8adaaeb2e72
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition employee = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    rpt_Employee = AdventureWorksDW2022{[Schema="rpt",Item="Employee"]}[Data]
+				in
+				    rpt_Employee
+
+	annotation PBI_ResultType = Table
+

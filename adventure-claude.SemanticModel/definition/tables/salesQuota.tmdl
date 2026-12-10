@@ -1,0 +1,71 @@
+table salesQuota
+	lineageTag: bde8e0a6-b81e-435f-b9e6-6c537c2328da
+
+	column SalesQuotaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1285ef5d-ab89-483a-8c5e-4432cedc0f54
+		summarizeBy: count
+		sourceColumn: SalesQuotaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a47f95ef-e033-4aa1-9453-df7d416b2c1a
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 508c9884-8373-4660-8541-50b9e533c3b7
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d0b3260-83e0-4c4f-800b-e15e83e8bf4b
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 85a87fd3-2a5b-4253-b651-a58267c1ffd1
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quota
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 27591a2a-0d06-450c-95a6-31df700219f2
+		summarizeBy: sum
+		sourceColumn: Quota
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	partition salesQuota = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("localhost"),
+				    AdventureWorksDW2022 = Source{[Name="AdventureWorksDW2022"]}[Data],
+				    rpt_SalesQuota = AdventureWorksDW2022{[Schema="rpt",Item="SalesQuota"]}[Data]
+				in
+				    rpt_SalesQuota
+
+	annotation PBI_ResultType = Table
+
