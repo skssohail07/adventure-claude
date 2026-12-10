@@ -20,11 +20,13 @@ A Power BI project (PBIP, TMDL + PBIR format) for learning data modeling.
 
 ## Already done manually in Power BI Desktop (do not recreate or restructure)
 
-- The star-schema model is built and verified. It has 24 relationships, all dimension (1) to fact (*),
+- The star-schema model is built and verified. It has 22 relationships, all dimension (1) to fact (*),
   single direction, on integer keys.
-- Order date is the active date relationship. Ship/Due date relationships exist as inactive ones
-  (they may be deleted later).
-- The Sales Reason Bridge is the only many-to-many exception.
+- Order date is the only date relationship. The inactive Ship/Due date relationships were deleted
+  (user decision, 2026-12-11).
+- The Sales Reason Bridge is the only many-to-many exception. Its relationship to internetsales stays
+  single direction. Do not use bidirectional cross-filtering anywhere. Measures that filter Internet Sales
+  by sales reason must use `CROSSFILTER(..., Both)` inside the measure.
 - The current table names are the imported ones: internetsales, resellerSales, salesQuota, inventory,
   customer, date, product, territory, promotion, reseller, employee, salesReason, salesReasonBridge,
   FactFinance, DimAccount, DimOrganization, DimDepartmentGroup, DimScenario.
@@ -49,8 +51,7 @@ A Power BI project (PBIP, TMDL + PBIR format) for learning data modeling.
 
 ## Rules
 
-- Show a plan and wait for approval before large edits.
-- Do not change the data model (relationships, tables, keys) until the user has approved the change.
+- Get the user's approval before making any change, however small. Propose it first, then wait.
 - Never edit `.pbix` files.
 - Keep TMDL valid: tab indentation, unique `lineageTag`s, and update every reference when renaming
   (relationships, `model.tmdl` `ref table` / `PBI_QueryOrder`, `sortByColumn`, DAX, report visuals).

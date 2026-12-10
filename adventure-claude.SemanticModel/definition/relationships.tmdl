@@ -37,16 +37,6 @@ relationship 62de4922-ef02-09fe-022c-98eb29b2bd6b
 	fromColumn: internetsales.OrderDateKey
 	toColumn: date.DateKey
 
-relationship 0959259e-f238-6b63-033a-d4de71fc30be
-	isActive: false
-	fromColumn: internetsales.ShipDateKey
-	toColumn: date.DateKey
-
-relationship d5b52a85-dc7e-811e-85d1-5de5b01aec68
-	isActive: false
-	fromColumn: internetsales.DueDateKey
-	toColumn: date.DateKey
-
 relationship bbe08df7-84b0-6c00-8657-f155b35e06b8
 	fromColumn: internetsales.PromotionKey
 	toColumn: promotion.PromotionKey
