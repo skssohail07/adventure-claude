@@ -3,10 +3,10 @@
   "name": "kpiTotalOrders",
   "position": {
     "x": 800,
-    "y": 90,
+    "y": 96,
     "z": 1000,
-    "height": 80,
-    "width": 150,
+    "height": 84,
+    "width": 148,
     "tabOrder": 12
   },
   "visual": {

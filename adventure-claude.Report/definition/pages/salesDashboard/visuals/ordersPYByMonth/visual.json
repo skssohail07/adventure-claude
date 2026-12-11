@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ordersPYByMonth",
   "position": {
-    "x": 170,
-    "y": 350,
+    "x": 160,
+    "y": 364,
     "z": 1000,
     "height": 160,
     "width": 360,
@@ -99,7 +99,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 5,
+                      "ColorId": 3,
                       "Percent": 0
                     }
                   }
@@ -118,7 +118,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 3,
+                      "ColorId": 2,
                       "Percent": 0
                     }
                   }

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "salesByCountryMap",
   "position": {
-    "x": 170,
-    "y": 520,
+    "x": 160,
+    "y": 536,
     "z": 1000,
-    "height": 190,
+    "height": 172,
     "width": 360,
     "tabOrder": 41
   },

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ordersByCategory",
   "position": {
-    "x": 540,
-    "y": 180,
+    "x": 532,
+    "y": 192,
     "z": 1000,
     "height": 160,
-    "width": 360,
+    "width": 364,
     "tabOrder": 22
   },
   "visual": {
@@ -80,7 +80,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 3,
+                      "ColorId": 2,
                       "Percent": 0
                     }
                   }
