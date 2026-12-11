@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "kpiSalesYoY",
+  "position": {
+    "x": 170,
+    "y": 60,
+    "z": 1000,
+    "height": 90,
+    "width": 140,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Sales YoY %"
+                }
+              },
+              "queryRef": "_Measures.Internet Sales YoY %",
+              "nativeQueryRef": "Internet Sales YoY %",
+              "displayName": "Sales YoY %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
