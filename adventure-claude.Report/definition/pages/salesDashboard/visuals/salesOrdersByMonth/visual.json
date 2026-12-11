@@ -3,9 +3,9 @@
   "name": "salesOrdersByMonth",
   "position": {
     "x": 540,
-    "y": 480,
+    "y": 520,
     "z": 1000,
-    "height": 160,
+    "height": 190,
     "width": 730,
     "tabOrder": 42
   },
