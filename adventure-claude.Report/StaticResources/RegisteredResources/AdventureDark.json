@@ -172,7 +172,7 @@
           {
             "color": {
               "solid": {
-                "color": "#000000"
+                "color": "#262626"
               }
             },
             "transparency": 0
@@ -184,7 +184,7 @@
       "*": {
         "border": [
           {
-            "show": false
+            "show": true
           }
         ],
         "title": [
@@ -194,7 +194,7 @@
         ],
         "background": [
           {
-            "show": false
+            "show": true
           }
         ]
       }
