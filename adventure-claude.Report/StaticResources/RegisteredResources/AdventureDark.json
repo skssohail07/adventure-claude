@@ -56,13 +56,14 @@
         ],
         "border": [
           {
-            "show": false,
+            "show": true,
             "color": {
               "solid": {
                 "color": "#1D2128"
               }
             },
-            "radius": 10
+            "radius": 14,
+            "width": 1
           }
         ],
         "dropShadow": [
@@ -193,7 +194,14 @@
       "*": {
         "border": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1D2128"
+              }
+            },
+            "radius": 14,
+            "width": 1
           }
         ],
         "title": [
