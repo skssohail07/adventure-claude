@@ -3,9 +3,9 @@
   "name": "ordersBySubcategory",
   "position": {
     "x": 910,
-    "y": 160,
+    "y": 180,
     "z": 1000,
-    "height": 170,
+    "height": 160,
     "width": 360,
     "tabOrder": 23
   },

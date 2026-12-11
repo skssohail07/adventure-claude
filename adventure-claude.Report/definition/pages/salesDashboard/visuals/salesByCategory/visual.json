@@ -3,9 +3,9 @@
   "name": "salesByCategory",
   "position": {
     "x": 910,
-    "y": 340,
+    "y": 350,
     "z": 1000,
-    "height": 170,
+    "height": 160,
     "width": 360,
     "tabOrder": 26
   },
