@@ -56,6 +56,28 @@ table _Measures
 		displayFolder: Internet Sales
 		lineageTag: bb7220e6-2ce0-4ee9-a049-9c454b15c2b3
 
+	measure 'Sales YoY Arrow' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				IF(
+					NOT ISBLANK(v),
+					IF(v >= 0, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(v), "0.0%")
+				)
+		displayFolder: Internet Sales
+		lineageTag: 9b4898af-27be-4332-bedc-3e1d652739a8
+
+	measure 'Sales YoY Color' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(v), BLANK(),
+					v >= 0, "#1AAB40",
+					"#D64550"
+				)
+		displayFolder: Internet Sales
+		lineageTag: 3968bc5a-c8d8-4426-a774-81057c49fd59
+
 	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Reseller Sales
