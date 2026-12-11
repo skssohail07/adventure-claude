@@ -84,7 +84,7 @@
                 "color": "#1D2128"
               }
             },
-            "fontSize": 10,
+            "fontSize": 9,
             "fontFamily": "Segoe UI",
             "bold": false,
             "alignment": "left"
@@ -123,8 +123,7 @@
             },
             "showAxisTitle": false,
             "gridlineShow": false,
-            "fontFamily": "Segoe UI",
-            "fontSize": 9
+            "fontFamily": "Segoe UI"
           }
         ],
         "valueAxis": [
@@ -141,8 +140,7 @@
                 "color": "#2A2F37"
               }
             },
-            "fontFamily": "Segoe UI",
-            "fontSize": 9
+            "fontFamily": "Segoe UI"
           }
         ],
         "legend": [
@@ -163,16 +161,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Segoe UI",
-            "fontSize": 9
-          }
-        ],
-        "padding": [
-          {
-            "top": 8,
-            "bottom": 8,
-            "left": 8,
-            "right": 8
+            "fontFamily": "Segoe UI"
           }
         ]
       }
@@ -348,7 +337,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 9,
+            "fontSize": 8,
             "fontFamily": "Segoe UI"
           }
         ]
@@ -364,7 +353,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 9,
+            "fontSize": 8,
             "fontFamily": "Segoe UI"
           }
         ]

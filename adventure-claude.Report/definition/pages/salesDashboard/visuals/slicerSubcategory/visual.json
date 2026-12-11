@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slicerSubcategory",
   "position": {
-    "x": 1032,
-    "y": 312,
-    "z": 5002,
-    "height": 80,
-    "width": 216,
+    "x": 24,
+    "y": 328,
+    "z": 1000,
+    "height": 72,
+    "width": 112,
     "tabOrder": 5
   },
   "visual": {
@@ -49,6 +49,5 @@
         }
       ]
     }
-  },
-  "parentGroupName": "filterPanel"
+  }
 }

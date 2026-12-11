@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "banner",
   "position": {
-    "x": 16,
+    "x": 12,
     "y": 12,
     "z": 0,
-    "height": 36,
-    "width": 1196,
+    "height": 44,
+    "width": 1256,
     "tabOrder": 0
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontStyle": "italic",
-                      "fontSize": "16pt",
+                      "fontSize": "20pt",
                       "color": "#FFFFFF"
                     }
                   }

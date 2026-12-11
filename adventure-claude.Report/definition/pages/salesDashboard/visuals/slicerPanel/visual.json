@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slicerPanel",
   "position": {
-    "x": 1016,
-    "y": 60,
-    "z": 5001,
-    "height": 560,
-    "width": 248,
+    "x": 12,
+    "y": 68,
+    "z": 0,
+    "height": 640,
+    "width": 136,
     "tabOrder": 2
   },
   "visual": {
@@ -19,12 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Filters",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "12pt",
-                      "color": "#FFFFFF"
-                    }
+                    "value": ""
                   }
                 ]
               }
@@ -33,6 +28,5 @@
         }
       ]
     }
-  },
-  "parentGroupName": "filterPanel"
+  }
 }

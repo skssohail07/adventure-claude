@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "salesByCategory",
   "position": {
-    "x": 436,
-    "y": 544,
+    "x": 908,
+    "y": 364,
     "z": 1000,
-    "height": 164,
-    "width": 408,
+    "height": 160,
+    "width": 360,
     "tabOrder": 26
   },
   "visual": {
