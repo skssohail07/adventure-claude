@@ -3,9 +3,9 @@
   "name": "ordersByProduct",
   "position": {
     "x": 160,
-    "y": 210,
+    "y": 192,
     "z": 1000,
-    "height": 154,
+    "height": 160,
     "width": 360,
     "tabOrder": 21
   },
