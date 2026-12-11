@@ -1,0 +1,194 @@
+table _Measures
+	lineageTag: 4c67a5f6-4f0c-42f5-bb60-79ad3a9f65f5
+
+	measure 'Internet Sales Amount' = SUM(internetsales[SalesAmount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Internet Sales
+		lineageTag: c7d4d297-03be-4ed8-9a20-bb22dc2caa13
+
+	measure 'Internet Total Cost' = SUM(internetsales[TotalProductCost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Internet Sales
+		lineageTag: e41403a1-edae-46dc-9ddf-099507165680
+
+	measure 'Internet Margin' = [Internet Sales Amount] - [Internet Total Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Internet Sales
+		lineageTag: 121dd8f3-8c0f-449b-abfd-fad37d3e7c07
+
+	measure 'Internet Margin %' = DIVIDE([Internet Margin], [Internet Sales Amount])
+		formatString: 0.0%
+		displayFolder: Internet Sales
+		lineageTag: f01e19e9-708c-425b-81b4-87b431017a82
+
+	measure 'Internet Order Quantity' = SUM(internetsales[OrderQuantity])
+		formatString: #,0
+		displayFolder: Internet Sales
+		lineageTag: 0d77a0c6-19cd-45d9-9889-3a0ba607ae09
+
+	measure 'Internet Orders' = DISTINCTCOUNT(internetsales[SalesOrderNumber])
+		formatString: #,0
+		displayFolder: Internet Sales
+		lineageTag: 70b2013c-8e6e-43cd-a377-2f2601f2153e
+
+	measure 'Internet Customers' = DISTINCTCOUNT(internetsales[CustomerKey])
+		formatString: #,0
+		displayFolder: Internet Sales
+		lineageTag: 061ee448-125e-4f3f-87b3-1974955777fc
+
+	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Reseller Sales
+		lineageTag: 8fa9f750-2da1-46ef-9547-d8f5205301c8
+
+	measure 'Reseller Total Cost' = SUM(resellerSales[TotalProductCost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Reseller Sales
+		lineageTag: 4df146f1-6f40-4a15-ae37-c919728f800f
+
+	measure 'Reseller Margin' = [Reseller Sales Amount] - [Reseller Total Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Reseller Sales
+		lineageTag: 7f12924e-107e-4f54-aac1-8a93c0af790b
+
+	measure 'Reseller Margin %' = DIVIDE([Reseller Margin], [Reseller Sales Amount])
+		formatString: 0.0%
+		displayFolder: Reseller Sales
+		lineageTag: 02e4f887-7a87-41bc-9e12-68b7c08fd755
+
+	measure 'Reseller Order Quantity' = SUM(resellerSales[OrderQuantity])
+		formatString: #,0
+		displayFolder: Reseller Sales
+		lineageTag: 2b35fa52-a53e-41ee-a737-f388c0027501
+
+	measure 'Reseller Orders' = DISTINCTCOUNT(resellerSales[SalesOrderNumber])
+		formatString: #,0
+		displayFolder: Reseller Sales
+		lineageTag: ce83454b-2d45-48ce-8e15-6ab4bbb9af13
+
+	measure 'Total Sales Amount' = [Internet Sales Amount] + [Reseller Sales Amount]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Total Sales
+		lineageTag: 14c2dfc6-a516-4ee3-9d31-ec71bd72df60
+
+	measure 'Total Margin' = [Internet Margin] + [Reseller Margin]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Total Sales
+		lineageTag: 88f2c993-f4a8-4cdc-b9ef-5aef2f504861
+
+	measure 'Total Margin %' = DIVIDE([Total Margin], [Total Sales Amount])
+		formatString: 0.0%
+		displayFolder: Total Sales
+		lineageTag: afd89a2e-2699-4e62-84b5-0d228170f84a
+
+	measure 'Total Sales PY' = CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR('date'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Time Intelligence
+		lineageTag: da11ee16-1323-4395-98c0-7fcefb094c8c
+
+	measure 'Total Sales YoY %' = DIVIDE([Total Sales Amount] - [Total Sales PY], [Total Sales PY])
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 9213048b-ea2f-43dd-a060-d61beb561d2d
+
+	measure 'Total Sales YTD' = TOTALYTD([Total Sales Amount], 'date'[Date])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Time Intelligence
+		lineageTag: 0922ff4e-434b-4222-8d93-0c130d8a7123
+
+	measure 'Sales Quota' = SUM(salesQuota[Quota])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales Quota
+		lineageTag: d3284ae1-b4ef-4297-9b6e-9b90616c4466
+
+	measure 'Quota Variance' = [Reseller Sales Amount] - [Sales Quota]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales Quota
+		lineageTag: 95e28e04-f248-4b87-96f7-663a8e8c2128
+
+	measure 'Quota Attainment %' = DIVIDE([Reseller Sales Amount], [Sales Quota])
+		formatString: 0.0%
+		displayFolder: Sales Quota
+		lineageTag: af998daa-4439-4218-a81c-a223a1a369ae
+
+	measure 'Units In' = SUM(inventory[UnitsIn])
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 5c668374-a606-4768-b992-b0152b2e8f4c
+
+	measure 'Units Out' = SUM(inventory[UnitsOut])
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 3df525af-5210-4751-9c84-760084f8fb87
+
+	measure 'Units Balance' =
+			CALCULATE(
+				SUM(inventory[UnitsBalance]),
+				LASTNONBLANK('date'[Date], CALCULATE(COUNTROWS(inventory)))
+			)
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: eb84bbf1-ea90-4276-9ff3-593e664a997b
+
+	measure 'Inventory Value' =
+			CALCULATE(
+				SUMX(inventory, inventory[UnitsBalance] * inventory[UnitCost]),
+				LASTNONBLANK('date'[Date], CALCULATE(COUNTROWS(inventory)))
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Inventory
+		lineageTag: a3e8052c-9a4e-4ff8-af7c-37ed6a711037
+
+	measure 'Finance Amount' = SUM(FactFinance[Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Finance
+		lineageTag: 76ee4b15-64cc-4dce-b183-ad495fa8bcfd
+
+	measure 'Finance Actual' = CALCULATE([Finance Amount], DimScenario[ScenarioName] = "Actual")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Finance
+		lineageTag: a8dbbe9e-373a-4bf3-9f0f-53bd0bdf5f00
+
+	measure 'Finance Budget' = CALCULATE([Finance Amount], DimScenario[ScenarioName] = "Budget")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Finance
+		lineageTag: f37f429b-8543-46b8-b6b5-be1d7cb2e51f
+
+	measure 'Budget Variance' = [Finance Actual] - [Finance Budget]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Finance
+		lineageTag: fb381f23-1c5c-4210-ae1c-76972dc132a2
+
+	measure 'Budget Variance %' = DIVIDE([Budget Variance], [Finance Budget])
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: eea59ea0-d730-4a49-9a83-2414ccdb2d09
+
+	measure 'Sales Amount by Reason' = CALCULATE([Internet Sales Amount], CROSSFILTER(salesReasonBridge[OrderLineKey], internetsales[OrderLineKey], Both))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales Reason
+		lineageTag: 3457151e-26af-4712-8fd8-8263f6bd4abe
+
+	measure 'Orders by Reason' = CALCULATE([Internet Orders], CROSSFILTER(salesReasonBridge[OrderLineKey], internetsales[OrderLineKey], Both))
+		formatString: #,0
+		displayFolder: Sales Reason
+		lineageTag: 7c5bd460-5599-4dca-934a-579f242deb96
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: a0d17d99-7745-4859-8f2a-1589979f9395
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column1 = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
