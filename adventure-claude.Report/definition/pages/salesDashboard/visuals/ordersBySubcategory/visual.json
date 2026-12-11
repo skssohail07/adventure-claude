@@ -80,7 +80,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 2,
+                      "ColorId": 4,
                       "Percent": 0
                     }
                   }
