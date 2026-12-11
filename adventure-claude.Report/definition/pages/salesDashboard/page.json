@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "9ab7254c3bdc109e68de",
-  "displayName": "Page 1",
+  "name": "salesDashboard",
+  "displayName": "Sales Dashboard",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
+  "height": 720,
+  "width": 1280
 }

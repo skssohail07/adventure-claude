@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "9ab7254c3bdc109e68de"
+    "salesDashboard"
   ],
-  "activePageName": "9ab7254c3bdc109e68de"
+  "activePageName": "salesDashboard"
 }
