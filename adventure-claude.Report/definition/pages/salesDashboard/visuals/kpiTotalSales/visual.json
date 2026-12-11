@@ -3,9 +3,9 @@
   "name": "kpiTotalSales",
   "position": {
     "x": 320,
-    "y": 96,
+    "y": 108,
     "z": 1000,
-    "height": 84,
+    "height": 90,
     "width": 148,
     "tabOrder": 9
   },
