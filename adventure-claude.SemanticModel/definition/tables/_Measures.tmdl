@@ -41,6 +41,21 @@ table _Measures
 		displayFolder: Internet Sales
 		lineageTag: 963e121e-5cbf-49af-b7c6-5e8b6d30f0e1
 
+	measure 'Products Sold' = DISTINCTCOUNT(internetsales[ProductKey])
+		formatString: #,0
+		displayFolder: Internet Sales
+		lineageTag: 72129125-9468-4052-bc1a-eb4b3ec92eaa
+
+	measure 'Internet Sales PY' = CALCULATE([Internet Sales Amount], SAMEPERIODLASTYEAR('date'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Internet Sales
+		lineageTag: 6c780957-2adf-4fe2-a1e7-1b79600e9947
+
+	measure 'Internet Sales YoY %' = DIVIDE([Internet Sales Amount] - [Internet Sales PY], [Internet Sales PY])
+		formatString: 0.0%
+		displayFolder: Internet Sales
+		lineageTag: bb7220e6-2ce0-4ee9-a049-9c454b15c2b3
+
 	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Reseller Sales
