@@ -3,8 +3,8 @@
 ## Tabler Icons
 
 The KPI card icons in `adventure-claude.Report/StaticResources/RegisteredResources/icon-*.svg`
-(trending-up, currency-dollar, users, package, shopping-cart, coin, history) come from
-[@tabler/icons](https://github.com/tabler/tabler-icons) v3.57.0. Their stroke color was changed to `#FFFFFF`.
+(trending-up, currency-dollar, users, package, shopping-cart, coin, history, filter, x) come from
+[@tabler/icons](https://github.com/tabler/tabler-icons) v3.57.0. Their stroke color was changed (`#FFFFFF` for KPI icons, `#9AA4AF` for filter and x).
 
 ```
 MIT License

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "salesOrdersByMonth",
   "position": {
-    "x": 532,
-    "y": 536,
+    "x": 16,
+    "y": 544,
     "z": 1000,
-    "height": 172,
-    "width": 736,
+    "height": 164,
+    "width": 408,
     "tabOrder": 42
   },
   "visual": {

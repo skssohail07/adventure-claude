@@ -90,6 +90,16 @@
           "name": "icon-history.svg",
           "path": "icon-history.svg",
           "type": "Image"
+        },
+        {
+          "name": "icon-filter.svg",
+          "path": "icon-filter.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon-x.svg",
+          "path": "icon-x.svg",
+          "type": "Image"
         }
       ]
     }

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "iconTotalCustomers",
   "position": {
-    "x": 492,
-    "y": 80,
+    "x": 388,
+    "y": 72,
     "z": 2000,
     "height": 26,
     "width": 26,

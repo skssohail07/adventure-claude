@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ordersBySubcategory",
   "position": {
-    "x": 908,
+    "x": 856,
     "y": 192,
     "z": 1000,
-    "height": 160,
-    "width": 360,
+    "height": 164,
+    "width": 408,
     "tabOrder": 23
   },
   "visual": {
