@@ -259,7 +259,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 22,
+            "fontSize": 20,
             "labelDisplayUnits": 0
           }
         ],
@@ -271,7 +271,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 9
+            "fontSize": 10
           }
         ]
       }
