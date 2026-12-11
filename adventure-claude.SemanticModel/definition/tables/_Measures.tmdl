@@ -36,6 +36,11 @@ table _Measures
 		displayFolder: Internet Sales
 		lineageTag: 061ee448-125e-4f3f-87b3-1974955777fc
 
+	measure 'Avg Order Value' = DIVIDE([Internet Sales Amount], [Internet Orders])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Internet Sales
+		lineageTag: 963e121e-5cbf-49af-b7c6-5e8b6d30f0e1
+
 	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Reseller Sales
