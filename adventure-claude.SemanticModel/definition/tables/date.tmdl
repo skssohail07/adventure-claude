@@ -27,10 +27,10 @@ table date
 		dataType: int64
 		formatString: 0
 		lineageTag: 67f48174-902d-439a-88f2-0aca1c8e8357
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Quarter
 		dataType: string
@@ -44,10 +44,10 @@ table date
 		dataType: int64
 		formatString: 0
 		lineageTag: 00d652e0-45d2-409a-aaaa-dee8a174cc06
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: MonthNumber
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Month
 		dataType: string
@@ -64,10 +64,10 @@ table date
 		dataType: int64
 		formatString: 0
 		lineageTag: d890957f-b2de-4ff1-91f2-dadd9341ddff
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: DayOfWeekNumber
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column DayOfWeek
 		dataType: string
