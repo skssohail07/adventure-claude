@@ -50,6 +50,40 @@
               "displayName": "Total Sales"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Orders"
+                }
+              },
+              "queryRef": "_Measures.Internet Orders",
+              "nativeQueryRef": "Internet Orders",
+              "displayName": "Total Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Margin"
+                }
+              },
+              "queryRef": "_Measures.Internet Margin",
+              "nativeQueryRef": "Internet Margin",
+              "displayName": "Profit"
+            }
+          ]
         }
       }
     },
@@ -60,13 +94,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Sales by Country'"
+                  "Value": "'Total sales by country ($)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "objects": {}
   }
 }

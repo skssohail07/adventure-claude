@@ -69,6 +69,40 @@
               "displayName": "Sales PY"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Sales Amount"
+                }
+              },
+              "queryRef": "_Measures.Internet Sales Amount",
+              "nativeQueryRef": "Internet Sales Amount",
+              "displayName": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Margin"
+                }
+              },
+              "queryRef": "_Measures.Internet Margin",
+              "nativeQueryRef": "Internet Margin",
+              "displayName": "Profit"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -130,6 +164,59 @@
             "metadata": "_Measures.Internet Sales PY"
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            },
+            "secLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -139,7 +226,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Orders and Sales PY by Month'"
+                  "Value": "'Total orders (count) and sales PY ($) by month'"
                 }
               }
             }

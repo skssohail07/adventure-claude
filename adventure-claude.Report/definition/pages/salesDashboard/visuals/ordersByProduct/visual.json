@@ -10,7 +10,7 @@
     "tabOrder": 21
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -48,6 +48,40 @@
               "queryRef": "_Measures.Internet Orders",
               "nativeQueryRef": "Internet Orders",
               "displayName": "Total Orders"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Sales Amount"
+                }
+              },
+              "queryRef": "_Measures.Internet Sales Amount",
+              "nativeQueryRef": "Internet Sales Amount",
+              "displayName": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Margin"
+                }
+              },
+              "queryRef": "_Measures.Internet Margin",
+              "nativeQueryRef": "Internet Margin",
+              "displayName": "Profit"
             }
           ]
         }
@@ -89,6 +123,53 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "35L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -98,7 +179,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Orders by Product'"
+                  "Value": "'Top 4 products by orders (count)'"
                 }
               }
             }

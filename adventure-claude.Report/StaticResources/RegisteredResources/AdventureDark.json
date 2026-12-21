@@ -118,19 +118,21 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#7C8794"
+                "color": "#9AA4AF"
               }
             },
             "showAxisTitle": false,
             "gridlineShow": false,
-            "fontFamily": "Segoe UI"
+            "fontFamily": "Segoe UI",
+            "show": true,
+            "fontSize": 9
           }
         ],
         "valueAxis": [
           {
             "labelColor": {
               "solid": {
-                "color": "#7C8794"
+                "color": "#9AA4AF"
               }
             },
             "showAxisTitle": false,
@@ -140,7 +142,8 @@
                 "color": "#2A2F37"
               }
             },
-            "fontFamily": "Segoe UI"
+            "fontFamily": "Segoe UI",
+            "fontSize": 9
           }
         ],
         "legend": [
@@ -161,7 +164,8 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Segoe UI"
+            "fontFamily": "Segoe UI",
+            "fontSize": 9
           }
         ]
       }
@@ -337,7 +341,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 8,
+            "fontSize": 9,
             "fontFamily": "Segoe UI"
           }
         ]
@@ -353,7 +357,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 8,
+            "fontSize": 9,
             "fontFamily": "Segoe UI"
           }
         ]
