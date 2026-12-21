@@ -3,9 +3,9 @@
   "name": "salesByCategoryDrill",
   "position": {
     "x": 856,
-    "y": 226,
+    "y": 212,
     "z": 1000,
-    "height": 152,
+    "height": 240,
     "width": 408,
     "tabOrder": 40
   },
@@ -214,7 +214,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             }

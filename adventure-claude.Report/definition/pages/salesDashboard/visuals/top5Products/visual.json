@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "top5Subcategories",
+  "name": "top5Products",
   "position": {
-    "x": 856,
-    "y": 390,
+    "x": 640,
+    "y": 464,
     "z": 1000,
-    "height": 150,
-    "width": 408,
-    "tabOrder": 46
+    "height": 240,
+    "width": 624,
+    "tabOrder": 50
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -23,35 +23,16 @@
                       "Entity": "product"
                     }
                   },
-                  "Property": "Subcategory"
+                  "Property": "Product"
                 }
               },
-              "queryRef": "product.Subcategory",
-              "nativeQueryRef": "Subcategory",
+              "queryRef": "product.Product",
+              "nativeQueryRef": "Product",
               "active": true
             }
           ]
         },
         "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Internet Orders"
-                }
-              },
-              "queryRef": "_Measures.Internet Orders",
-              "nativeQueryRef": "Internet Orders",
-              "displayName": "Total Orders"
-            }
-          ]
-        },
-        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -67,6 +48,25 @@
               "queryRef": "_Measures.Internet Sales Amount",
               "nativeQueryRef": "Internet Sales Amount",
               "displayName": "Total Sales"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Orders"
+                }
+              },
+              "queryRef": "_Measures.Internet Orders",
+              "nativeQueryRef": "Internet Orders",
+              "displayName": "Total Orders"
             },
             {
               "field": {
@@ -96,7 +96,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Internet Orders"
+                "Property": "Internet Sales Amount"
               }
             },
             "direction": "Descending"
@@ -184,7 +184,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
                 }
               }
             }
@@ -199,7 +206,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 5 subcategories by orders (count)'"
+                  "Value": "'Top 5 products ($)'"
                 }
               }
             }
@@ -211,7 +218,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "topNSubcategory",
+        "name": "topNProduct",
         "field": {
           "Column": {
             "Expression": {
@@ -219,7 +226,7 @@
                 "Entity": "product"
               }
             },
-            "Property": "Subcategory"
+            "Property": "Product"
           }
         },
         "type": "TopN",
@@ -252,7 +259,7 @@
                               "Source": "t"
                             }
                           },
-                          "Property": "Subcategory"
+                          "Property": "Product"
                         },
                         "Name": "field"
                       }
@@ -267,7 +274,7 @@
                                 "Source": "m"
                               }
                             },
-                            "Property": "Internet Orders"
+                            "Property": "Internet Sales Amount"
                           }
                         }
                       }
@@ -296,7 +303,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "Subcategory"
+                        "Property": "Product"
                       }
                     }
                   ],
