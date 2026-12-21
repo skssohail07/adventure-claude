@@ -3,10 +3,10 @@
   "name": "salesByCountryMap",
   "position": {
     "x": 16,
-    "y": 468,
+    "y": 390,
     "z": 1000,
-    "height": 236,
-    "width": 736,
+    "height": 150,
+    "width": 408,
     "tabOrder": 41
   },
   "visual": {

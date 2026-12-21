@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "salesByCategoryDrill",
   "position": {
-    "x": 764,
+    "x": 856,
     "y": 226,
     "z": 1000,
-    "height": 230,
-    "width": 500,
+    "height": 152,
+    "width": 408,
     "tabOrder": 40
   },
   "visual": {

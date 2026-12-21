@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "topProductsTable",
   "position": {
-    "x": 764,
-    "y": 468,
+    "x": 16,
+    "y": 552,
     "z": 1000,
-    "height": 236,
-    "width": 500,
+    "height": 152,
+    "width": 1248,
     "tabOrder": 50
   },
   "visual": {
