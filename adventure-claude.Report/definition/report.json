@@ -57,11 +57,6 @@
           "type": "CustomTheme"
         },
         {
-          "name": "icon-trending-up.svg",
-          "path": "icon-trending-up.svg",
-          "type": "Image"
-        },
-        {
           "name": "icon-currency-dollar.svg",
           "path": "icon-currency-dollar.svg",
           "type": "Image"
@@ -72,11 +67,6 @@
           "type": "Image"
         },
         {
-          "name": "icon-package.svg",
-          "path": "icon-package.svg",
-          "type": "Image"
-        },
-        {
           "name": "icon-shopping-cart.svg",
           "path": "icon-shopping-cart.svg",
           "type": "Image"
@@ -84,11 +74,6 @@
         {
           "name": "icon-coin.svg",
           "path": "icon-coin.svg",
-          "type": "Image"
-        },
-        {
-          "name": "icon-history.svg",
-          "path": "icon-history.svg",
           "type": "Image"
         }
       ]
