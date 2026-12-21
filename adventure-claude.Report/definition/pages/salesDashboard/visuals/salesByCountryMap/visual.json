@@ -50,6 +50,25 @@
               "displayName": "Total Sales"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Orders"
+                }
+              },
+              "queryRef": "_Measures.Internet Orders",
+              "nativeQueryRef": "Internet Orders",
+              "displayName": "Total Orders"
+            }
+          ]
         }
       }
     },
@@ -60,7 +79,36 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Sales by Country'"
+                  "Value": "'Sales by country ($)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "mapControls": [
+        {
+          "properties": {
+            "zoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "centerLatitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "centerLongitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
