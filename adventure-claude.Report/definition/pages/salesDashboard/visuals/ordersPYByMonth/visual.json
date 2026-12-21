@@ -23,11 +23,11 @@
                       "Entity": "date"
                     }
                   },
-                  "Property": "Month"
+                  "Property": "MonthShort"
                 }
               },
-              "queryRef": "date.Month",
-              "nativeQueryRef": "Month",
+              "queryRef": "date.MonthShort",
+              "nativeQueryRef": "MonthShort",
               "active": true
             }
           ]
@@ -42,12 +42,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Internet Orders"
+                  "Property": "Internet Sales Amount"
                 }
               },
-              "queryRef": "_Measures.Internet Orders",
-              "nativeQueryRef": "Internet Orders",
-              "displayName": "Total Orders"
+              "queryRef": "_Measures.Internet Sales Amount",
+              "nativeQueryRef": "Internet Sales Amount",
+              "displayName": "Total Sales"
             }
           ]
         },
@@ -69,6 +69,40 @@
               "displayName": "Sales PY"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Orders"
+                }
+              },
+              "queryRef": "_Measures.Internet Orders",
+              "nativeQueryRef": "Internet Orders",
+              "displayName": "Total Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Internet Margin"
+                }
+              },
+              "queryRef": "_Measures.Internet Margin",
+              "nativeQueryRef": "Internet Margin",
+              "displayName": "Profit"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -81,7 +115,7 @@
                     "Entity": "date"
                   }
                 },
-                "Property": "Month"
+                "Property": "MonthShort"
               }
             },
             "direction": "Ascending"
@@ -99,7 +133,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 3,
+                      "ColorId": 2,
                       "Percent": 0
                     }
                   }
@@ -108,7 +142,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Internet Orders"
+            "metadata": "_Measures.Internet Sales Amount"
           }
         },
         {
@@ -118,7 +152,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 2,
+                      "ColorId": 3,
                       "Percent": 0
                     }
                   }
@@ -130,6 +164,72 @@
             "metadata": "_Measures.Internet Sales PY"
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "secShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -139,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Orders and Sales PY by Month'"
+                  "Value": "'Sales vs prior year by month ($)'"
                 }
               }
             }
