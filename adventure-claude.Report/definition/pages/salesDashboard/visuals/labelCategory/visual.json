@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "labelCategory",
   "position": {
-    "x": 864,
-    "y": 56,
+    "x": 852,
+    "y": 62,
     "z": 1000,
-    "height": 40,
-    "width": 64,
+    "height": 28,
+    "width": 60,
     "tabOrder": 7
   },
   "visual": {
@@ -21,7 +21,7 @@
                   {
                     "value": "Category",
                     "textStyle": {
-                      "fontSize": "10pt",
+                      "fontSize": "9pt",
                       "color": "#9AA4AF"
                     }
                   }

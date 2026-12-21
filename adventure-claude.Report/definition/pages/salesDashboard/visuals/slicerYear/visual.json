@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "slicerYear",
   "position": {
-    "x": 88,
-    "y": 56,
+    "x": 92,
+    "y": 62,
     "z": 1000,
-    "height": 40,
+    "height": 28,
     "width": 336,
     "tabOrder": 4
   },

@@ -19,13 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ADVENTURE'S WORK SALES DASHBOARD",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontStyle": "italic",
-                      "fontSize": "16pt",
-                      "color": "#FFFFFF"
-                    }
+                    "value": ""
                   }
                 ]
               }
