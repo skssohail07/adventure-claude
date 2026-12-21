@@ -7,7 +7,7 @@
     "z": 1000,
     "height": 40,
     "width": 336,
-    "tabOrder": 3
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "slicer",
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

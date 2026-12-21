@@ -284,7 +284,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 18,
+            "fontSize": 25.5,
             "fontFamily": "Segoe UI Semibold",
             "labelDisplayUnits": 0
           }
@@ -297,7 +297,7 @@
                 "color": "#9AA4AF"
               }
             },
-            "fontSize": 9,
+            "fontSize": 10,
             "fontFamily": "Segoe UI"
           }
         ]

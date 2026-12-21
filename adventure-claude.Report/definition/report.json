@@ -75,6 +75,11 @@
           "name": "icon-coin.svg",
           "path": "icon-coin.svg",
           "type": "Image"
+        },
+        {
+          "name": "icon-receipt.svg",
+          "path": "icon-receipt.svg",
+          "type": "Image"
         }
       ]
     }

@@ -78,6 +78,27 @@ table _Measures
 		displayFolder: Internet Sales
 		lineageTag: 3968bc5a-c8d8-4426-a774-81057c49fd59
 
+	measure 'Sales vs PY Label' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				IF(NOT ISBLANK(v), FORMAT(v, "▲ 0.0%;▼ 0.0%") & " vs PY")
+		displayFolder: KPI Labels
+		lineageTag: 5726b146-bba3-4d4a-880f-f3ef815af29a
+
+	measure 'Sales vs PY Color' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				SWITCH(TRUE(), ISBLANK(v), BLANK(), v >= 0, "#19C3B1", "#E5484D")
+		displayFolder: KPI Labels
+		lineageTag: 89b075a6-ba21-44c1-bc1b-ffd068c558fb
+
+	measure 'Profit Margin Label' =
+			VAR m = [Internet Margin %]
+			RETURN
+				IF(NOT ISBLANK(m), FORMAT(m, "0.0%") & " margin")
+		displayFolder: KPI Labels
+		lineageTag: 46873c4c-16b8-478a-8e4f-0bcbacb3f11a
+
 	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Reseller Sales
