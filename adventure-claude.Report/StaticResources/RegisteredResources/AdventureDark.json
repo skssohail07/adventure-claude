@@ -284,21 +284,14 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontSize": 25.5,
+            "fontSize": 22.5,
             "fontFamily": "Segoe UI Semibold",
             "labelDisplayUnits": 0
           }
         ],
         "categoryLabels": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#9AA4AF"
-              }
-            },
-            "fontSize": 10,
-            "fontFamily": "Segoe UI"
+            "show": false
           }
         ]
       }
