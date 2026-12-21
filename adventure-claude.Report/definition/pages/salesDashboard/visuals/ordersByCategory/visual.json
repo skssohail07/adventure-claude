@@ -50,40 +50,6 @@
               "displayName": "Total Orders"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Internet Sales Amount"
-                }
-              },
-              "queryRef": "_Measures.Internet Sales Amount",
-              "nativeQueryRef": "Internet Sales Amount",
-              "displayName": "Total Sales"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Internet Margin"
-                }
-              },
-              "queryRef": "_Measures.Internet Margin",
-              "nativeQueryRef": "Internet Margin",
-              "displayName": "Profit"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -123,46 +89,6 @@
             }
           }
         }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000D"
-                }
-              }
-            },
-            "labelPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'OutsideEnd'"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -172,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total orders by category (count)'"
+                  "Value": "'Total Orders by Category'"
                 }
               }
             }

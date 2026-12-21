@@ -69,25 +69,6 @@
               "displayName": "Total Orders"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Internet Margin"
-                }
-              },
-              "queryRef": "_Measures.Internet Margin",
-              "nativeQueryRef": "Internet Margin",
-              "displayName": "Profit"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -149,59 +130,6 @@
             "metadata": "_Measures.Internet Orders"
           }
         }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "secLabelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000D"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -211,7 +139,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total sales ($) and orders (count) by month'"
+                  "Value": "'Total Sales and Total Orders by Month'"
                 }
               }
             }
