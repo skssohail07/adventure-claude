@@ -53,6 +53,13 @@ table product
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
 
+	column Model = IFERROR(LEFT('product'[Product], SEARCH(",", 'product'[Product]) - 1), 'product'[Product])
+		dataType: string
+		lineageTag: 3adfdc91-6ff9-40c0-9482-641bd7fcfd39
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition product = m
 		mode: import
 		source =

@@ -3,9 +3,9 @@
   "name": "top5Products",
   "position": {
     "x": 640,
-    "y": 464,
+    "y": 472,
     "z": 1000,
-    "height": 240,
+    "height": 232,
     "width": 624,
     "tabOrder": 50
   },
@@ -23,11 +23,11 @@
                       "Entity": "product"
                     }
                   },
-                  "Property": "Product"
+                  "Property": "Model"
                 }
               },
-              "queryRef": "product.Product",
-              "nativeQueryRef": "Product",
+              "queryRef": "product.Model",
+              "nativeQueryRef": "Model",
               "active": true
             }
           ]
@@ -206,7 +206,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 5 products ($)'"
+                  "Value": "'Top 5 product models ($)'"
                 }
               }
             }
@@ -218,7 +218,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "topNProduct",
+        "name": "topNModel",
         "field": {
           "Column": {
             "Expression": {
@@ -226,7 +226,7 @@
                 "Entity": "product"
               }
             },
-            "Property": "Product"
+            "Property": "Model"
           }
         },
         "type": "TopN",
@@ -259,7 +259,7 @@
                               "Source": "t"
                             }
                           },
-                          "Property": "Product"
+                          "Property": "Model"
                         },
                         "Name": "field"
                       }
@@ -303,7 +303,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "Product"
+                        "Property": "Model"
                       }
                     }
                   ],
