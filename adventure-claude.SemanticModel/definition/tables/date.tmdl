@@ -60,14 +60,6 @@ table date
 
 		annotation SummarizationSetBy = Automatic
 
-	column MonthShort = LEFT('date'[Month], 3)
-		dataType: string
-		lineageTag: b6fd0748-4788-4ba5-b25f-977a65579f20
-		summarizeBy: none
-		sortByColumn: MonthNumber
-
-		annotation SummarizationSetBy = Automatic
-
 	column DayOfWeekNumber
 		dataType: int64
 		formatString: 0
@@ -85,6 +77,14 @@ table date
 		sortByColumn: DayOfWeekNumber
 
 		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort = LEFT('date'[Month], 3)
+		dataType: string
+		lineageTag: b6fd0748-4788-4ba5-b25f-977a65579f20
+		summarizeBy: none
+		sortByColumn: MonthNumber
 
 		annotation SummarizationSetBy = Automatic
 

@@ -41,64 +41,6 @@ table _Measures
 		displayFolder: Internet Sales
 		lineageTag: 963e121e-5cbf-49af-b7c6-5e8b6d30f0e1
 
-	measure 'Products Sold' = DISTINCTCOUNT(internetsales[ProductKey])
-		formatString: #,0
-		displayFolder: Internet Sales
-		lineageTag: 72129125-9468-4052-bc1a-eb4b3ec92eaa
-
-	measure 'Internet Sales PY' = CALCULATE([Internet Sales Amount], SAMEPERIODLASTYEAR('date'[Date]))
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: Internet Sales
-		lineageTag: 6c780957-2adf-4fe2-a1e7-1b79600e9947
-
-	measure 'Internet Sales YoY %' = DIVIDE([Internet Sales Amount] - [Internet Sales PY], [Internet Sales PY])
-		formatString: 0.0%
-		displayFolder: Internet Sales
-		lineageTag: bb7220e6-2ce0-4ee9-a049-9c454b15c2b3
-
-	measure 'Sales YoY Arrow' =
-			VAR v = [Internet Sales YoY %]
-			RETURN
-				IF(
-					NOT ISBLANK(v),
-					IF(v >= 0, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(v), "0.0%")
-				)
-		displayFolder: Internet Sales
-		lineageTag: 9b4898af-27be-4332-bedc-3e1d652739a8
-
-	measure 'Sales YoY Color' =
-			VAR v = [Internet Sales YoY %]
-			RETURN
-				SWITCH(
-					TRUE(),
-					ISBLANK(v), BLANK(),
-					v >= 0, "#1AAB40",
-					"#D64550"
-				)
-		displayFolder: Internet Sales
-		lineageTag: 3968bc5a-c8d8-4426-a774-81057c49fd59
-
-	measure 'Sales vs PY Label' =
-			VAR v = [Internet Sales YoY %]
-			RETURN
-				IF(NOT ISBLANK(v), FORMAT(v, "▲ 0.0%;▼ 0.0%") & " vs PY")
-		displayFolder: KPI Labels
-		lineageTag: 5726b146-bba3-4d4a-880f-f3ef815af29a
-
-	measure 'Sales vs PY Color' =
-			VAR v = [Internet Sales YoY %]
-			RETURN
-				SWITCH(TRUE(), ISBLANK(v), BLANK(), v >= 0, "#19C3B1", "#E5484D")
-		displayFolder: KPI Labels
-		lineageTag: 89b075a6-ba21-44c1-bc1b-ffd068c558fb
-
-	measure 'Profit Margin Label' =
-			VAR m = [Internet Margin %]
-			RETURN
-				IF(NOT ISBLANK(m), FORMAT(m, "0.0%") & " margin")
-		displayFolder: KPI Labels
-		lineageTag: 46873c4c-16b8-478a-8e4f-0bcbacb3f11a
-
 	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Reseller Sales
@@ -237,6 +179,64 @@ table _Measures
 		displayFolder: Sales Reason
 		lineageTag: 7c5bd460-5599-4dca-934a-579f242deb96
 
+	measure 'Products Sold' = DISTINCTCOUNT(internetsales[ProductKey])
+		formatString: #,0
+		displayFolder: Internet Sales
+		lineageTag: 72129125-9468-4052-bc1a-eb4b3ec92eaa
+
+	measure 'Internet Sales PY' = CALCULATE([Internet Sales Amount], SAMEPERIODLASTYEAR('date'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Internet Sales
+		lineageTag: 6c780957-2adf-4fe2-a1e7-1b79600e9947
+
+	measure 'Internet Sales YoY %' = DIVIDE([Internet Sales Amount] - [Internet Sales PY], [Internet Sales PY])
+		formatString: 0.0%
+		displayFolder: Internet Sales
+		lineageTag: bb7220e6-2ce0-4ee9-a049-9c454b15c2b3
+
+	measure 'Sales YoY Arrow' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				IF(
+					NOT ISBLANK(v),
+					IF(v >= 0, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(v), "0.0%")
+				)
+		displayFolder: Internet Sales
+		lineageTag: 9b4898af-27be-4332-bedc-3e1d652739a8
+
+	measure 'Sales YoY Color' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(v), BLANK(),
+					v >= 0, "#1AAB40",
+					"#D64550"
+				)
+		displayFolder: Internet Sales
+		lineageTag: 3968bc5a-c8d8-4426-a774-81057c49fd59
+
+	measure 'Sales vs PY Label' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				IF(NOT ISBLANK(v), FORMAT(v, "▲ 0.0%;▼ 0.0%") & " vs PY")
+		displayFolder: KPI Labels
+		lineageTag: 5726b146-bba3-4d4a-880f-f3ef815af29a
+
+	measure 'Sales vs PY Color' =
+			VAR v = [Internet Sales YoY %]
+			RETURN
+				SWITCH(TRUE(), ISBLANK(v), BLANK(), v >= 0, "#19C3B1", "#E5484D")
+		displayFolder: KPI Labels
+		lineageTag: 89b075a6-ba21-44c1-bc1b-ffd068c558fb
+
+	measure 'Profit Margin Label' =
+			VAR m = [Internet Margin %]
+			RETURN
+				IF(NOT ISBLANK(m), FORMAT(m, "0.0%") & " margin")
+		displayFolder: KPI Labels
+		lineageTag: 46873c4c-16b8-478a-8e4f-0bcbacb3f11a
+
 	column Column1
 		dataType: string
 		isHidden
@@ -255,3 +255,4 @@ table _Measures
 				    Source
 
 	annotation PBI_ResultType = Table
+

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU11",
@@ -33,6 +33,19 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "resourcePackages": [
@@ -57,13 +70,18 @@
           "type": "CustomTheme"
         },
         {
+          "name": "icon-coin.svg",
+          "path": "icon-coin.svg",
+          "type": "Image"
+        },
+        {
           "name": "icon-currency-dollar.svg",
           "path": "icon-currency-dollar.svg",
           "type": "Image"
         },
         {
-          "name": "icon-users.svg",
-          "path": "icon-users.svg",
+          "name": "icon-receipt.svg",
+          "path": "icon-receipt.svg",
           "type": "Image"
         },
         {
@@ -72,13 +90,8 @@
           "type": "Image"
         },
         {
-          "name": "icon-coin.svg",
-          "path": "icon-coin.svg",
-          "type": "Image"
-        },
-        {
-          "name": "icon-receipt.svg",
-          "path": "icon-receipt.svg",
+          "name": "icon-users.svg",
+          "path": "icon-users.svg",
           "type": "Image"
         }
       ]
@@ -93,5 +106,6 @@
     "useDefaultAggregateDisplayName": true,
     "customMemoryLimit": "1048576",
     "customTimeoutLimit": "225"
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }
