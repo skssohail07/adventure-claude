@@ -41,6 +41,47 @@ table _Measures
 		displayFolder: Internet Sales
 		lineageTag: 963e121e-5cbf-49af-b7c6-5e8b6d30f0e1
 
+	measure 'Reseller Sales PY' = CALCULATE([Reseller Sales Amount], SAMEPERIODLASTYEAR('date'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Reseller Sales
+		lineageTag: e41aeee7-105e-4e45-9a5a-8efe7182280e
+
+	measure 'Reseller Sales YoY %' = DIVIDE([Reseller Sales Amount] - [Reseller Sales PY], [Reseller Sales PY])
+		formatString: 0.0%
+		displayFolder: Reseller Sales
+		lineageTag: ff8b493f-5466-4936-b6b9-4e40561468da
+
+	measure 'Active Resellers' = DISTINCTCOUNT(resellerSales[ResellerKey])
+		formatString: #,0
+		displayFolder: Reseller Sales
+		lineageTag: a40e0b91-0d36-45f3-8121-f9bfe56d73fe
+
+	measure 'Reseller Avg Order Value' = DIVIDE([Reseller Sales Amount], [Reseller Orders])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Reseller Sales
+		lineageTag: 56f2a2c9-122e-4148-adfa-696a370f9b59
+
+	measure 'Reseller vs PY Label' =
+			VAR v = [Reseller Sales YoY %]
+			RETURN
+				IF(NOT ISBLANK(v), FORMAT(v, "▲ 0.0%;▼ 0.0%") & " vs PY")
+		displayFolder: Reseller Sales
+		lineageTag: 7f5cabcd-9241-4db7-a7c6-aa9b0f71b250
+
+	measure 'Reseller vs PY Color' =
+			VAR v = [Reseller Sales YoY %]
+			RETURN
+				SWITCH(TRUE(), ISBLANK(v), BLANK(), v >= 0, "#19C3B1", "#E5484D")
+		displayFolder: Reseller Sales
+		lineageTag: 0e2716eb-4634-4b24-a3c7-6d68bb1ce91e
+
+	measure 'Reseller Margin Label' =
+			VAR m = [Reseller Margin %]
+			RETURN
+				IF(NOT ISBLANK(m), FORMAT(m, "0.0%;-0.0%") & " margin")
+		displayFolder: Reseller Sales
+		lineageTag: c0730e4b-4185-4b6c-b78d-42b00c38a2e3
+
 	measure 'Reseller Sales Amount' = SUM(resellerSales[SalesAmount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Reseller Sales
